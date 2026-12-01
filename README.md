@@ -22,6 +22,7 @@ PostgreSQL 18, pgAdmin 4
 - sql/05_planet_size_stats.sql: average vs. median radius, radius quartiles
 - sql/06_multi_candidate_systems.sql: pairs of Earth-like candidates in the same system, and a one-row-per-system summary with counts and planet names
 - sql/07_most_earth_like.sql: ranks Earth-like candidates by how close they are to Earth in size and temperature
+- sql/08_methods_and_facilities.sql: discovery methods by decade, top discovery facilities, median planet size by method
 - results/earth_like_candidates.csv: the 33 Earth-like candidates, closest first
 
 ## Findings
@@ -36,6 +37,9 @@ PostgreSQL 18, pgAdmin 4
 - Radius quartiles: 25% of planets are under 1.85 Earth radii, and 25% are over 11.9 (about Jupiter-sized)
 - 6 star systems have more than one Earth-like candidate. TRAPPIST-1 has three (e, f, and g); GJ 1002, GJ 1061, Kepler-1649, Teegarden's Star, and TOI-700 have two each.
 - Ranked by combined closeness to Earth's size and temperature, Wolf 1069 b (1.08 Earth radii, 250 K) and TRAPPIST-1 e (0.92 Earth radii, 250 K) are nearly tied as the most Earth-like candidates.
+- Discovery methods shifted over time: radial velocity found 90% of 1990s planets and 76% in the 2000s; transit took over in the 2010s (83%) and still leads in the 2020s (70%), while microlensing grew from 80 to 204 planets.
+- Nine facilities found 100 or more planets and account for 87% of all discoveries. Kepler alone found 43%; with its K2 mission, 52%. Kepler, TESS, and K2 together found 67%.
+- Transit planets are small (median 2.46 Earth radii), while radial velocity, microlensing, and imaging planets are mostly giants (medians 12-13 Earth radii). Those three methods measure mass, not size, so most of their radii in this table are estimated from mass (Chen & Kipping 2017 mass-radius relation), which bunches giant planets near the same radius.
 
 ## Earth-like criteria
 A planet counts as an Earth-like candidate if it passes two filters: size and temperature.
