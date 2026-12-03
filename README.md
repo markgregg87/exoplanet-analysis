@@ -5,6 +5,7 @@ Exploring NASA's catalog of confirmed exoplanets with SQL, with Power BI and Pyt
 ## Questions
 - How have exoplanet discoveries changed over time, and which methods found them?
 - Which known planets are most Earth-like, and how close are they?
+- How complete is the data, and what do the gaps leave out?
 
 ## Data
 NASA Exoplanet Archive, Planetary Systems Composite Parameters table (pscomppars), pulled 11/13/2026.
@@ -23,23 +24,37 @@ PostgreSQL 18, pgAdmin 4
 - sql/06_multi_candidate_systems.sql: pairs of Earth-like candidates in the same system, and a one-row-per-system summary with counts and planet names
 - sql/07_most_earth_like.sql: ranks Earth-like candidates by how close they are to Earth in size and temperature
 - sql/08_methods_and_facilities.sql: discovery methods by decade, top discovery facilities, median planet size by method
+- sql/09_data_quality.sql: checks discovery method labels, counts missing values in key columns, and breaks down missing temperature and radius by discovery method
 - results/earth_like_candidates.csv: the 33 Earth-like candidates, closest first
 
 ## Findings
+
+### Discoveries overview
 - 6,470 confirmed planets (as of 11/13/2026)
-- Transit found 4,799 (74%); Radial Velocity found 1,205
+- Transit found 4,799 (74.2%); Radial Velocity found 1,205 (18.6%); Microlensing found 294 (4.5%)
 - 2016 had the most discoveries of any year
+
+### Methods and facilities
+- Discovery methods shifted over time: radial velocity found 90% of 1990s planets and 76% in the 2000s; transit took over in the 2010s (83%) and still leads in the 2020s (70%), while microlensing grew from 80 to 204 planets.
+- Nine facilities found 100 or more planets and account for 87% of all discoveries. Kepler alone found 43%; with its K2 mission, 52%. Kepler, TESS, and K2 together found 67%.
+
+### Planet sizes
+- Median planet radius is 2.86 Earth radii, but the average is 5.85. A minority of large gas giants pulls the average up, so the median better describes a typical planet.
+- Radius quartiles: 25% of planets are under 1.85 Earth radii, and 25% are over 11.9 (about Jupiter-sized)
+- Transit planets are small (median 2.46 Earth radii), while radial velocity, microlensing, and imaging planets are mostly giants (medians 12-13 Earth radii). Those three methods measure mass, not size, so most of their radii in this table are estimated from mass (Chen & Kipping 2017 mass-radius relation), which bunches giant planets near the same radius.
+
+### Earth-like candidates
 - 33 planets are Earth-like in both size (0.8-1.6 Earth radii) and equilibrium temperature (180-310 K), about 0.5% of all planets
 - Transit found more of them (19 vs. 14), but all 10 closest were found by radial velocity. Transit surveys like Kepler looked at distant stars; radial velocity works best on bright, nearby stars.
 - Closest Earth-like candidate: Proxima Cen b, 4.2 light-years
-- Transit found 4,798 (74.2%); Radial Velocity found 1,205 (18.6%); Microlensing found 294 (4.5%)
-- Median planet radius is 2.86 Earth radii, but the average is 5.85. A minority of large gas giants pulls the average up, so the median better describes a typical planet.
-- Radius quartiles: 25% of planets are under 1.85 Earth radii, and 25% are over 11.9 (about Jupiter-sized)
 - 6 star systems have more than one Earth-like candidate. TRAPPIST-1 has three (e, f, and g); GJ 1002, GJ 1061, Kepler-1649, Teegarden's Star, and TOI-700 have two each.
 - Ranked by combined closeness to Earth's size and temperature, Wolf 1069 b (1.08 Earth radii, 250 K) and TRAPPIST-1 e (0.92 Earth radii, 250 K) are nearly tied as the most Earth-like candidates.
-- Discovery methods shifted over time: radial velocity found 90% of 1990s planets and 76% in the 2000s; transit took over in the 2010s (83%) and still leads in the 2020s (70%), while microlensing grew from 80 to 204 planets.
-- Nine facilities found 100 or more planets and account for 87% of all discoveries. Kepler alone found 43%; with its K2 mission, 52%. Kepler, TESS, and K2 together found 67%.
-- Transit planets are small (median 2.46 Earth radii), while radial velocity, microlensing, and imaging planets are mostly giants (medians 12-13 Earth radii). Those three methods measure mass, not size, so most of their radii in this table are estimated from mass (Chen & Kipping 2017 mass-radius relation), which bunches giant planets near the same radius.
+
+### Data quality
+- All 11 discovery method labels are clean (no stray spaces or characters), and together they cover all 6,470 planets.
+- Missing values: equilibrium temperature 540 (8.3%), radius 50 (0.8%), mass 31 (0.5%), distance 28 (0.4%).
+- Microlensing accounts for 287 of the 540 missing temperatures (53%); about 98% of microlensing planets have no temperature. Their host stars are faint and distant and rarely well measured, so temperature-based screens like the Earth-like filter effectively leave microlensing planets out.
+- Radius gaps are small and spread out: radial velocity has 37 of the 50 (about 3% of its planets), and transit has just 1, since transits measure size directly.
 
 ## Earth-like criteria
 A planet counts as an Earth-like candidate if it passes two filters: size and temperature.
@@ -56,7 +71,7 @@ A planet counts as an Earth-like candidate if it passes two filters: size and te
 These are screening filters, so the results are candidates, not habitable planets.
 
 ## Caveats
-- 540 planets have no equilibrium temperature and 50 have no radius, so they couldn't be checked.
+- 540 planets have no equilibrium temperature and 50 have no radius, so they couldn't be checked against the Earth-like filters. Most of the missing temperatures are microlensing planets (see Data quality).
 - Equilibrium temperature is calculated from starlight alone and ignores atmosphere (Earth's is about 255 K, versus about 288 K actual).
 - Small, cool planets are the hardest to detect, so these counts reflect what has been found, not what exists.
 
