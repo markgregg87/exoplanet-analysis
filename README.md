@@ -25,6 +25,7 @@ PostgreSQL 18, pgAdmin 4
 - sql/07_most_earth_like.sql: ranks Earth-like candidates by how close they are to Earth in size and temperature
 - sql/08_methods_and_facilities.sql: discovery methods by decade, top discovery facilities, median planet size by method
 - sql/09_data_quality.sql: checks discovery method labels, counts missing values in key columns, and breaks down missing temperature and radius by discovery method
+- sql/10_planet_size_classes.sql: sorts planets into size classes by radius and counts each class overall and by discovery method
 - results/earth_like_candidates.csv: the 33 Earth-like candidates, closest first
 
 ## Findings
@@ -42,6 +43,9 @@ PostgreSQL 18, pgAdmin 4
 - Median planet radius is 2.86 Earth radii, but the average is 5.85. A minority of large gas giants pulls the average up, so the median better describes a typical planet.
 - Radius quartiles: 25% of planets are under 1.85 Earth radii, and 25% are over 11.9 (about Jupiter-sized)
 - Transit planets are small (median 2.46 Earth radii), while radial velocity, microlensing, and imaging planets are mostly giants (medians 12-13 Earth radii). Those three methods measure mass, not size, so most of their radii in this table are estimated from mass (Chen & Kipping 2017 mass-radius relation), which bunches giant planets near the same radius.
+- Grouped into the Kepler mission's size classes (Borucki et al. 2011, with the top class left open-ended), Neptune-size planets are the most common: Neptune-size (2-6 Earth radii) 2,446 (37.8%), Jupiter-size (6-15) 1,932 (29.9%), Super-Earth (1.25-2) 1,210 (18.7%), Earth-size (under 1.25) 588 (9.1%), larger than Jupiter (15 and up) 244 (3.8%), and 50 with no radius.
+- Transit found 93% of Earth-size planets (546 of 588) and 94% of Super-Earths (1,132 of 1,210). Radial velocity (67%) and microlensing (74%) mostly found Jupiter-size planets, though most of their radii are estimated from mass (see above).
+- Imaging found only giants: 94 of its 98 planets are Jupiter-size or larger, since a planet has to be large and bright to be photographed directly.
 
 ### Earth-like candidates
 - 33 planets are Earth-like in both size (0.8-1.6 Earth radii) and equilibrium temperature (180-310 K), about 0.5% of all planets
@@ -85,4 +89,5 @@ These are screening filters, so the results are candidates, not habitable planet
 
 ## References
 - Rogers, L. A. (2015). Most 1.6 Earth-Radius Planets Are Not Rocky. The Astrophysical Journal, 801, 41. https://arxiv.org/abs/1407.4457
+- Borucki, W. J., et al. (2011). Characteristics of Planetary Candidates Observed by Kepler. II. Analysis of the First Four Months of Data. The Astrophysical Journal, 736, 19. https://arxiv.org/abs/1102.0541
 - PHL @ UPR Arecibo. The Habitable Worlds Catalog. https://phl.upr.edu/hwc
