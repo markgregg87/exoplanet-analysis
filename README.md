@@ -26,6 +26,7 @@ PostgreSQL 18, pgAdmin 4
 - sql/08_methods_and_facilities.sql: discovery methods by decade, top discovery facilities, median planet size by method
 - sql/09_data_quality.sql: checks discovery method labels, counts missing values in key columns, and breaks down missing temperature and radius by discovery method
 - sql/10_planet_size_classes.sql: sorts planets into size classes by radius and counts each class overall and by discovery method
+- sql/11_mass_radius_and_esi.sql: mass vs. radius correlation and regression, closest Earth-like candidates per discovery method, project score vs. Earth Similarity Index
 - results/earth_like_candidates.csv: the 33 Earth-like candidates, closest first
 
 ## Findings
@@ -47,12 +48,20 @@ PostgreSQL 18, pgAdmin 4
 - Transit found 93% of Earth-size planets (546 of 588) and 94% of Super-Earths (1,132 of 1,210). Radial velocity (67%) and microlensing (74%) mostly found Jupiter-size planets, though most of their radii are estimated from mass (see above).
 - Imaging found only giants: 94 of its 98 planets are Jupiter-size or larger, since a planet has to be large and bright to be photographed directly.
 
+### Mass and radius
+- Across 6,396 planets with both values, mass and radius are only loosely linked on a straight line (r = 0.446, r² = 0.199).
+- Below 100 Earth masses, mass is a strong predictor of radius (r = 0.872; mass explains 76% of the variation in radius). Above 100, it predicts nothing (r = -0.062): giant planets stay close to Jupiter's size no matter how massive they get.
+- On log scales the link is much tighter (r = 0.917, r² = 0.841), since mass and radius follow a power law rather than a straight line.
+- Caveat: many radii in this table are estimated from mass (Chen & Kipping 2017), which likely makes the link look tighter than it really is.
+
 ### Earth-like candidates
 - 33 planets are Earth-like in both size (0.8-1.6 Earth radii) and equilibrium temperature (180-310 K), about 0.5% of all planets
 - Transit found more of them (19 vs. 14), but all 10 closest were found by radial velocity. Transit surveys like Kepler looked at distant stars; radial velocity works best on bright, nearby stars.
 - Closest Earth-like candidate: Proxima Cen b, 4.2 light-years
 - 6 star systems have more than one Earth-like candidate. TRAPPIST-1 has three (e, f, and g); GJ 1002, GJ 1061, Kepler-1649, Teegarden's Star, and TOI-700 have two each.
 - Ranked by combined closeness to Earth's size and temperature, Wolf 1069 b (1.08 Earth radii, 250 K) and TRAPPIST-1 e (0.92 Earth radii, 250 K) are nearly tied as the most Earth-like candidates.
+- All 14 radial velocity candidates are within 41 light-years, while transit candidates reach out to 2,073. Even the closest transit system (TRAPPIST-1, 40.5 ly) would rank 14th among radial velocity candidates.
+- Compared with the Earth Similarity Index (ESI, based on starlight received and radius), the project's size-and-temperature score barely agrees (r = -0.250). The score's 255 K target favors planets that get only about 65% of Earth's starlight, such as Wolf 1069 b and TRAPPIST-1 e. By ESI, planets receiving close to Earth's starlight rise to the top, led by Teegarden's Star b (ESI 0.968).
 
 ### Data quality
 - All 11 discovery method labels are clean (no stray spaces or characters), and together they cover all 6,470 planets.
@@ -91,3 +100,5 @@ These are screening filters, so the results are candidates, not habitable planet
 - Rogers, L. A. (2015). Most 1.6 Earth-Radius Planets Are Not Rocky. The Astrophysical Journal, 801, 41. https://arxiv.org/abs/1407.4457
 - Borucki, W. J., et al. (2011). Characteristics of Planetary Candidates Observed by Kepler. II. Analysis of the First Four Months of Data. The Astrophysical Journal, 736, 19. https://arxiv.org/abs/1102.0541
 - PHL @ UPR Arecibo. The Habitable Worlds Catalog. https://phl.upr.edu/hwc
+- Chen, J., & Kipping, D. (2017). Probabilistic Forecasting of the Masses and Radii of Other Worlds. The Astrophysical Journal, 834, 17. https://arxiv.org/abs/1603.08614
+- Schulze-Makuch, D., et al. (2011). A Two-Tiered Approach to Assessing the Habitability of Exoplanets. Astrobiology, 11, 1041-1052. https://arxiv.org/abs/1110.5486
