@@ -27,6 +27,7 @@ PostgreSQL 18, pgAdmin 4
 - sql/09_data_quality.sql: checks discovery method labels, counts missing values in key columns, and breaks down missing temperature and radius by discovery method
 - sql/10_planet_size_classes.sql: sorts planets into size classes by radius and counts each class overall and by discovery method
 - sql/11_mass_radius_and_esi.sql: mass vs. radius correlation and regression, closest Earth-like candidates per discovery method, project score vs. Earth Similarity Index
+- sql/12_discovery_pace.sql: planets found per year, running total, and year-over-year change
 - results/earth_like_candidates.csv: the 33 Earth-like candidates, closest first
 
 ## Findings
@@ -62,6 +63,13 @@ PostgreSQL 18, pgAdmin 4
 - Ranked by combined closeness to Earth's size and temperature, Wolf 1069 b (1.08 Earth radii, 250 K) and TRAPPIST-1 e (0.92 Earth radii, 250 K) are nearly tied as the most Earth-like candidates.
 - All 14 radial velocity candidates are within 41 light-years, while transit candidates reach out to 2,073. Even the closest transit system (TRAPPIST-1, 40.5 ly) would rank 14th among radial velocity candidates.
 - Compared with the Earth Similarity Index (ESI, based on starlight received and radius), the project's size-and-temperature score barely agrees (r = -0.250). The score's 255 K target favors planets that get only about 65% of Earth's starlight, such as Wolf 1069 b and TRAPPIST-1 e. By ESI, planets receiving close to Earth's starlight rise to the top, led by Teegarden's Star b (ESI 0.968).
+
+### Pace of discovery
+- The 6,470 planets span 1992-2026 (none listed for 1993). Only 498 (7.7%) were found through 2010.
+- Two years stand out: 2014 (872 planets) and 2016 (1,504, the most of any year). Both match batch validations of Kepler candidates: 715 planets in multi-planet systems announced in February 2014 (Rowe et al. 2014) and 1,284 planets validated statistically in May 2016 (Morton et al. 2016). Those two years account for 2,376 planets (36.7%).
+- The running total passed half of all known planets (3,235) during 2016.
+- Since 2018, yearly counts have ranged from 194 to 564 (average 312). 2026 already has 380 as of the 11/13/2026 data pull, the most since 2021.
+- Percent change swings wildly around the batch years (+870.3% in 2016, then -89.9% in 2017), so the yearly counts and running total describe the trend better than percent change.
 
 ### Data quality
 - All 11 discovery method labels are clean (no stray spaces or characters), and together they cover all 6,470 planets.
@@ -102,3 +110,5 @@ These are screening filters, so the results are candidates, not habitable planet
 - PHL @ UPR Arecibo. The Habitable Worlds Catalog. https://phl.upr.edu/hwc
 - Chen, J., & Kipping, D. (2017). Probabilistic Forecasting of the Masses and Radii of Other Worlds. The Astrophysical Journal, 834, 17. https://arxiv.org/abs/1603.08614
 - Schulze-Makuch, D., et al. (2011). A Two-Tiered Approach to Assessing the Habitability of Exoplanets. Astrobiology, 11, 1041-1052. https://arxiv.org/abs/1110.5486
+- Rowe, J. F., et al. 2014, "Validation of Kepler's Multiple Planet Candidates. III: Light Curve Analysis & Announcement of Hundreds of New Multi-planet Systems," ApJ, 784, 45
+- Morton, T. D., et al. 2016, "False Positive Probabilities for all Kepler Objects of Interest: 1284 Newly Validated Planets and 428 Likely False Positives," ApJ, 822, 86
